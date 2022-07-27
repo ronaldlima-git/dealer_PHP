@@ -32,12 +32,15 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
-    Route::get('/blog', [\App\Http\Controllers\BlogPostController::class, 'index']);
-    Route::get('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'show']);
-    Route::get('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'create']); 
-    Route::post('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'store']); 
-    Route::get('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'edit']); 
-    Route::put('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'update']); 
-    Route::delete('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'destroy']); 
+    Route::get('/blog', [\App\Http\Controllers\BlogPostController::class, 'index'])->name('blog');
+    // Route::get('/blog', function () {
+    //     return Inertia::render('Blog');
+    // })->name('blog');
+    Route::get('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'show'])->name('blogPost');
+    Route::get('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'create'])->name('post'); 
+    Route::post('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'store'])->name('create-post'); 
+    Route::get('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'edit'])->name('edit-post'); 
+    Route::put('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'update'])->name('edit-update'); 
+    Route::delete('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'destroy'])->name('destroy-post'); 
 });
 
