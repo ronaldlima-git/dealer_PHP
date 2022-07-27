@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,14 +16,28 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return Inertia::render('Welcome', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
 });
 
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+])->group(function () {
+    Route::get('/dashboard', function () {
+        return Inertia::render('Dashboard');
+    })->name('dashboard');
+    Route::get('/blog', [\App\Http\Controllers\BlogPostController::class, 'index']);
+    Route::get('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'show']);
+    Route::get('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'create']); 
+    Route::post('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'store']); 
+    Route::get('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'edit']); 
+    Route::put('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'update']); 
+    Route::delete('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'destroy']); 
+});
 
-Route::get('/blog', [\App\Http\Controllers\BlogPostController::class, 'index']);
-Route::get('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'show']); 
-Route::get('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'create']);
-Route::post('/blog/create/post', [\App\Http\Controllers\BlogPostController::class, 'store']); 
-Route::get('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'edit']); 
-Route::put('/blog/{blogPost}/edit', [\App\Http\Controllers\BlogPostController::class, 'update']);
-Route::delete('/blog/{blogPost}', [\App\Http\Controllers\BlogPostController::class, 'destroy']);
